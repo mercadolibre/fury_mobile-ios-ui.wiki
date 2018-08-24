@@ -1,4 +1,3 @@
-
 ![check](https://cloud.githubusercontent.com/assets/17389431/20752168/a6bcce6e-b6de-11e6-83f1-9e1d638acd9d.gif)
 
 
@@ -33,7 +32,18 @@ El radio button preferentemente tiene que ser cuadrado de 15x15
 
 ###### Jerarquía
 
-![mlcheckboxclassdiagram](https://cloud.githubusercontent.com/assets/17389431/16456122/2c3e5316-3ded-11e6-8d5d-811580fff541.png)
+![mlcheckboxclassdiagram](https://user-images.githubusercontent.com/35231462/44602097-de47cf00-a7b4-11e8-971e-65d0218a7c33.jpg)
+
+###### Habilitar o Deshabilitar
+El CheckBox sobre-escribe la nueva funcionalidad de MLBooleanWidget para habilitar o deshabilitar el elemento usando el siguiente método:
+
+``` objective-c
+- (void)setEnabled:(BOOL)enabled Animated:(BOOL)animated
+```
+
+El elemento queda grisado en el estado On u Off en el que estaba al momento de ejecutar ese método, y no va a admitir cambios de estado mientras está Deshabilitado. Va a realizar la siguiente animación:
+
+![mlenableanimation](http://g.recordit.co/eFAe7qkVY6.gif)
 
 ###### Ejemplo de uso:
 - Inicializando el check button
@@ -50,6 +60,11 @@ MLCheckBox *checkBox = [[MLCheckBox alloc] init];
 [checkBox isOff];
 ```
 
+- Habilitar o Deshabilitar
+``` objective-c
+[checkBox setEnabled:YES Animated:YES];
+[checkBox setEnabled:NO Animated:YES];
+```
 # Check List
 
 ## Uso
